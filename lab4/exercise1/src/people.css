@@ -1,0 +1,64 @@
+.people-frame {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) 2fr;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.people-frame nav {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+}
+
+.people-frame nav a {
+    display: block;
+    padding: 0.5rem;
+}
+
+.people-frame nav a[aria-current="page"] {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .people-frame {
+        grid-template-columns: 1fr;
+    }
+}
+
+.person-detail-panel {
+    padding: 1rem;
+    min-block-size: 9rem;
+    box-sizing: border-box;
+}
+
+.person-details,
+.detail-skeleton {
+    display: grid;
+    grid-auto-rows: minmax(1.5rem, auto);
+    gap: 0.25rem;
+    margin: 0;
+}
+
+.person-details dd {
+    margin: 0;
+}
+
+.detail-skeleton>div {
+    align-self: center;
+    width: min(100%, 10rem);
+    height: 0.75rem;
+    border-radius: 0.25rem;
+    background: #94a3b8;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
