@@ -4,7 +4,7 @@ export default function AboutPage() {
       <h1 id="about-heading">Architecture &amp; Compliance Methodology</h1>
       <p className="page-lead">
         This multi-route SPA demonstrates modern React 19 and React Router v7 patterns
-        for Homework 1.
+        for verified photo and evidence archival.
       </p>
 
       <dl className="spec-list">

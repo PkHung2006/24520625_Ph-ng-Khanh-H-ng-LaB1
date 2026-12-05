@@ -10,13 +10,10 @@ export default function PhotoGalleryLayout() {
       <header className="site-header">
         <div className="header-inner">
           <div className="brand">
-            <span className="brand-badge" aria-hidden="true">
-              LAB 4
-            </span>
             <div>
               <p className="brand-title">Photo &amp; Evidence Gallery</p>
               <p className="brand-subtitle">
-                React Router v7 Multi-Route SPA
+                Multi-Route Evidence Archive
               </p>
             </div>
           </div>
@@ -48,7 +45,7 @@ export default function PhotoGalleryLayout() {
       </main>
 
       <footer className="site-footer">
-        <p>Lab 4 Homework 1 — Built with React 19, React Router v7 &amp; Native CSS Grid.</p>
+        <p>Photo &amp; Evidence Gallery — Built with React 19, React Router v7 &amp; Native CSS Grid.</p>
       </footer>
     </div>
   );
