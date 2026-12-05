@@ -9,7 +9,6 @@ export function AppLayout({ deckApi }) {
     <div className="app-shell">
       <header className="app-header">
         <div className="brand">
-          <span className="brand-badge">LAB 4 // HW3</span>
           <h1>Hẹn Hò Nhưng Không Yêu</h1>
         </div>
 

@@ -3,8 +3,8 @@
   --surface: #1e293b;
   --surface-alt: #334155;
   --text: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #f43f5e;
+  --muted: #cbd5e1;
+  --accent: #be123c;
   --accent-2: #38bdf8;
   --success: #10b981;
   --danger: #ef4444;
@@ -111,8 +111,8 @@ body {
 
 .skeleton-card {
   width: 100%;
-  max-width: 420px;
-  min-height: 460px;
+  max-width: 460px;
+  min-height: 620px;
   background: var(--surface);
   border-radius: 20px;
   padding: 1.25rem;
@@ -388,7 +388,7 @@ button:disabled {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: rgba(15, 23, 42, 0.35);
+  background: rgba(15, 23, 42, 0.82);
   backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
@@ -398,7 +398,7 @@ button:disabled {
 }
 
 .card-archetype-pill {
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(15, 23, 42, 0.85);
   color: #fff;
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
