@@ -1,4 +1,7 @@
-# Task Decomposition — Lab 4 Homework 4
+# Task Decomposition — Lab 4 Homework 4: 'Hẹn Hò Nhưng Không Yêu' State Machine (`<SituationshipAnalyzer />`)
+
+## Goal
+Build `<SituationshipAnalyzer />` (V-Pop FSM) solving 'Situationship' Boolean Soup with a strict Finite State Machine, Asymmetric Effort Reducer with Pure Derived State, a 5-second 'Seen Không Rep' Ghosting Timer with `AbortController`, and a WCAG 2.2 AA 375px mobile-first UI.
 
 ## Sprint 0: Project Setup & Governance
 - [x] Initialize Git repository and `.gitignore`
@@ -7,22 +10,23 @@
 - [x] Scaffold `server/` (Express + CORS + Mongoose 8 + dotenv)
 - [x] Make initial atomic Git commit
 
-## Sprint 1: Backend API & Database Schema
-- [ ] Define Mongoose 8 schemas and models
-- [ ] Implement `server.js` with `process.env.MONGODB_URI` guard, CORS, and `GET`/`POST` routes
-- [ ] Verify API endpoints and error handling (`400`/`404`)
+## Sprint 1: Finite State Machine & Asymmetric Effort Derived State
+- [x] Ban Boolean Soup with 4-phase `PHASES` (`FRIENDS`, `DATING_NO_LOVE`, `OFFICIAL_LOVE`, `GHOSTED_EXIT`) and `ALLOWED_TRANSITIONS`
+- [x] Implement immutable `relationshipReducer` for `TRANSITION`, `ADD_SIGNAL`, `SWITCH_TARGET`, and `RESET`
+- [x] Implement pure `deriveEffortMetrics(state)` for asymmetric scoring (`Em cố trăm lần` vs `Ai đó một phần`) and Red-Flag derivation
+- [x] Verify FSM transitions and derived metrics, then commit Sprint 1
 
-## Sprint 2: Multi-Route SPA & Layout
-- [ ] Configure React Router v7 `<Routes>`, nested `<Outlet />`, and `<NavLink>`
-- [ ] Implement lazy-loaded routes with `<Suspense>` skeleton fallbacks
-- [ ] Implement dynamic route parameter handling (`useParams()`) and 404 boundary
+## Sprint 2: 'Seen Không Rep' Ghosting Timer & AbortController Hook
+- [ ] Implement `useGhostingTimer` custom hook with 5-second reply timeout and `AbortController`
+- [ ] Abort pending promises cleanly when switching target to `'AI_DO'` or unmounting
+- [ ] Trigger `'GHOSTED_EXIT'` / ghosting status cleanly without memory leaks
 
-## Sprint 3: Context Form Engine / Interactive State & Custom Hook
-- [ ] Implement synchronous derived state / Context validation (zero `useEffect` waterfalls)
-- [ ] Implement custom data-fetching hook with `AbortController`
-- [ ] Connect frontend UI to backend Express REST API
+## Sprint 3: `<SituationshipAnalyzer />` 375px UI, `useId()` & `<output>` Accessibility
+- [ ] Build `<SituationshipAnalyzer />` with semantic HTML and 375px mobile-first responsive CSS
+- [ ] Bind all signal form inputs with `useId()`, `aria-invalid`, and synchronous validation
+- [ ] Announce Red-Flag and Ghosting alerts via `<output role="status" aria-live="polite">`
 
-## Sprint 4: Verification, Accessibility & AI Failure Audit
-- [ ] Verify `AbortController` request cancellation under Chrome DevTools Slow 3G
-- [ ] Audit WCAG 2.2 AA accessibility and console cleanliness
-- [ ] Complete `AI_FAILURE_AUDIT.md`
+## Sprint 4: Verification, Optional Backend Persistence & AI Failure Audit
+- [ ] Test 375px layout, keyboard navigation, and DevTools Console/Network cleanliness
+- [ ] (Optional) Connect `server/` Express + Mongoose 8 API for persisting `EffortSignal` logs
+- [ ] Complete `AI_FAILURE_AUDIT.md` and final atomic Git commits
