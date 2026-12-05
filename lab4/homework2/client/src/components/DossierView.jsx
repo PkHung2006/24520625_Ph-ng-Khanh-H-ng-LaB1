@@ -1,16 +1,20 @@
 import { useMemo } from 'react';
 import { useParams, Link } from 'react-router';
 import { useDossier } from '../hooks/useDossier.js';
+import { useAppealSlaTimer } from '../hooks/useAppealSlaTimer.js';
 import { computeMatrix } from '../utils/computeMatrix.js';
 import DossierSkeleton from './DossierSkeleton.jsx';
 import SimpleForm from './SimpleForm.jsx';
 
 export default function DossierView() {
   const { playerID } = useParams();
-  const { dossier, loading, notFound, error } = useDossier(playerID);
+  const { dossier, serverTime, loading, notFound, error } = useDossier(playerID);
 
   // Synchronous derived state computation during render pass
   const matrix = useMemo(() => computeMatrix(dossier), [dossier]);
+
+  // Zero-drift SLA countdown synchronized against system clock delta & visibilitychange
+  const sla = useAppealSlaTimer(dossier?.slaDeadline, serverTime);
 
   if (loading) {
     return <DossierSkeleton />;
@@ -48,6 +52,29 @@ export default function DossierView() {
         </div>
         <span className="status-pill">{dossier.status}</span>
       </header>
+
+      <section
+        className={`sla-banner ${sla.isExpired ? 'sla-expired' : ''}`}
+        aria-label="Appeal SLA countdown"
+      >
+        <div>
+          <p className="sla-label">Appeal Submission SLA Window (Zero-Drift Clock)</p>
+          <p className="sla-sub">
+            Last server sync: {new Date(sla.lastSyncedAt).toLocaleTimeString()} · Auto-resyncs on
+            tab focus
+          </p>
+        </div>
+        <div className="sla-clock-wrap">
+          <time className="sla-clock" aria-live="off">
+            {sla.formatted}
+          </time>
+          {sla.isExpired && (
+            <span role="status" className="sla-expired-tag">
+              Window Expired
+            </span>
+          )}
+        </div>
+      </section>
 
       <section className="panel" aria-labelledby="dossier-summary-heading">
         <h3 id="dossier-summary-heading">Case Dossier Details</h3>
@@ -125,6 +152,7 @@ export default function DossierView() {
         key={dossier.playerID}
         playerID={dossier.playerID}
         playerName={dossier.playerName}
+        disabled={sla.isExpired}
       />
     </article>
   );

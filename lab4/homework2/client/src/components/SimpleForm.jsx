@@ -57,7 +57,7 @@ function validateAppeal(values) {
   return errors;
 }
 
-export default function SimpleForm({ playerID, playerName }) {
+export default function SimpleForm({ playerID, playerName, disabled = false }) {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [touched, setTouched] = useState({});
   const [submittedOnce, setSubmittedOnce] = useState(false);
@@ -181,9 +181,13 @@ export default function SimpleForm({ playerID, playerName }) {
             <button
               type="submit"
               className="btn-primary"
-              disabled={submitting || (submittedOnce && !isValid)}
+              disabled={disabled || submitting || (submittedOnce && !isValid)}
             >
-              {submitting ? 'Submitting Appeal...' : 'Submit Appeal to Tribunal'}
+              {disabled
+                ? 'Appeal Window Closed'
+                : submitting
+                  ? 'Submitting Appeal...'
+                  : 'Submit Appeal to Tribunal'}
             </button>
             <span className="validity-pill" aria-live="polite">
               {isValid ? 'Form Ready' : `${Object.keys(errors).length} field(s) remaining`}

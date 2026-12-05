@@ -25,9 +25,9 @@
 - [x] Build `ShowData.jsx` semantic `<dl>` inspector for submitted appeal data
 
 ## Sprint 4: Zero-Drift SLA Countdown Hook
-- [ ] Implement `useAppealSlaTimer.js` using system clock delta (`deadline - Date.now()`)
-- [ ] Attach `visibilitychange` listener to prevent tab-throttling drift
-- [ ] Integrate SLA countdown banner into the Appeal Portal
+- [x] Implement `useAppealSlaTimer.js` using system clock delta (`deadline - Date.now()`)
+- [x] Attach `visibilitychange` listener to prevent tab-throttling drift
+- [x] Integrate SLA countdown banner into the Appeal Portal
 
 ## Sprint 5: Verification, Accessibility & Post-Mortem Audit
 - [ ] Verify `AbortController` request cancellation under Chrome DevTools Slow 3G
