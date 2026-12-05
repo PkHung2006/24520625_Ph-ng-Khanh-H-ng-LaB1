@@ -17,9 +17,9 @@ Build `<SituationshipAnalyzer />` (V-Pop FSM) solving 'Situationship' Boolean So
 - [x] Verify FSM transitions and derived metrics, then commit Sprint 1
 
 ## Sprint 2: 'Seen Không Rep' Ghosting Timer & AbortController Hook
-- [ ] Implement `useGhostingTimer` custom hook with 5-second reply timeout and `AbortController`
-- [ ] Abort pending promises cleanly when switching target to `'AI_DO'` or unmounting
-- [ ] Trigger `'GHOSTED_EXIT'` / ghosting status cleanly without memory leaks
+- [x] Implement `useGhostingTimer` custom hook with 5-second reply timeout and `AbortController`
+- [x] Abort pending promises cleanly when switching target to `'AI_DO'` or unmounting
+- [x] Trigger `'GHOSTED_EXIT'` / ghosting status cleanly without memory leaks
 
 ## Sprint 3: `<SituationshipAnalyzer />` 375px UI, `useId()` & `<output>` Accessibility
 - [ ] Build `<SituationshipAnalyzer />` with semantic HTML and 375px mobile-first responsive CSS
