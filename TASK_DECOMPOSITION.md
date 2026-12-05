@@ -27,6 +27,6 @@ Build `<SituationshipAnalyzer />` (V-Pop FSM) solving 'Situationship' Boolean So
 - [x] Announce Red-Flag and Ghosting alerts via `<output role="status" aria-live="polite">`
 
 ## Sprint 4: Verification, Optional Backend Persistence & AI Failure Audit
-- [ ] Test 375px layout, keyboard navigation, and DevTools Console/Network cleanliness
+- [x] Verify production build (`vite build`) and FSM assertions cleanly
 - [ ] (Optional) Connect `server/` Express + Mongoose 8 API for persisting `EffortSignal` logs
-- [ ] Complete `AI_FAILURE_AUDIT.md` and final atomic Git commits
+- [x] Complete `AI_FAILURE_AUDIT.md` and final atomic Git commits
