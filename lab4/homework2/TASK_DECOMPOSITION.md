@@ -7,10 +7,10 @@
 - [x] Author `project-rules.md`, `TASK_DECOMPOSITION.md`, `AI_FAILURE_AUDIT.md`, and `.env.example`
 
 ## Sprint 1: Backend Express + Mongoose 8 REST API
-- [ ] Configure `server/server.js` with `process.env.MONGODB_URI` guard, CORS, and JSON middleware
-- [ ] Define Mongoose 8 schemas/models for `Dossier` and `Appeal` (with seed data for `himass` & `tanvuu`)
-- [ ] Implement `GET /api/dossiers`, `GET /api/dossiers/:playerID` (with 404 handling)
-- [ ] Implement `GET /api/appeals` and `POST /api/appeals` with payload validation & `crypto.randomUUID()`
+- [x] Configure `server/server.js` with `process.env.MONGODB_URI` guard, CORS, and JSON middleware
+- [x] Define Mongoose 8 schemas/models for `Dossier` and `Appeal` (with seed data for `himass` & `tanvuu`)
+- [x] Implement `GET /api/dossiers`, `GET /api/dossiers/:playerID` (with 404 handling)
+- [x] Implement `GET /api/appeals` and `POST /api/appeals` with payload validation & `crypto.randomUUID()`
 
 ## Sprint 2: Multi-Route Dossier Navigation & Disproportionality Matrix
 - [ ] Build `FairPlayAppealPortal.jsx` layout with React Router v7 `<NavLink>` & `<Outlet />`
