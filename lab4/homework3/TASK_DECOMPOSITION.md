@@ -27,6 +27,6 @@ Build a full-stack interactive card-swipe deck SPA using React 19, React Router 
 - [x] Compute Asymmetric Score strictly as derived state (`history.reduce(...)`, zero `useEffect`)
 
 ### Sprint 4: Accessibility, Verification & Audit
-- [ ] Ensure WCAG 2.2 AA compliance (`aria-label` on icon buttons, `aria-busy`, `aria-live`, `role="alert"`)
-- [ ] Write automated Vitest + Testing Library tests for keyboard/pointer swipes, LIFO undo, and asymmetric scoring
-- [ ] Verify Slow 3G network cancellation in Chrome DevTools and finalize `AI_FAILURE_AUDIT.md`
+- [x] Ensure WCAG 2.2 AA compliance (`aria-label` on icon buttons, `aria-busy`, `aria-live`, `role="alert"`)
+- [x] Write automated Vitest + Testing Library tests for keyboard/pointer swipes, LIFO undo, and asymmetric scoring
+- [x] Verify Slow 3G network cancellation in Chrome DevTools and finalize `AI_FAILURE_AUDIT.md`
