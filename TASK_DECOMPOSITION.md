@@ -22,9 +22,9 @@ Build `<SituationshipAnalyzer />` (V-Pop FSM) solving 'Situationship' Boolean So
 - [x] Trigger `'GHOSTED_EXIT'` / ghosting status cleanly without memory leaks
 
 ## Sprint 3: `<SituationshipAnalyzer />` 375px UI, `useId()` & `<output>` Accessibility
-- [ ] Build `<SituationshipAnalyzer />` with semantic HTML and 375px mobile-first responsive CSS
-- [ ] Bind all signal form inputs with `useId()`, `aria-invalid`, and synchronous validation
-- [ ] Announce Red-Flag and Ghosting alerts via `<output role="status" aria-live="polite">`
+- [x] Build `<SituationshipAnalyzer />` with semantic HTML and 375px mobile-first responsive CSS
+- [x] Bind all signal form inputs with `useId()`, `aria-invalid`, and synchronous validation
+- [x] Announce Red-Flag and Ghosting alerts via `<output role="status" aria-live="polite">`
 
 ## Sprint 4: Verification, Optional Backend Persistence & AI Failure Audit
 - [ ] Test 375px layout, keyboard navigation, and DevTools Console/Network cleanliness
