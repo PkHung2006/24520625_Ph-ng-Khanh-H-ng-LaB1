@@ -22,9 +22,9 @@ Build a full-stack interactive card-swipe deck SPA using React 19, React Router 
 - [x] Implement custom hook (`useSwipeDeckApi.js`) with `AbortController` and `signal.aborted` guards
 
 ### Sprint 3: `SwipeDeck.jsx` — Gestures, LIFO Undo Stack & Derived Score
-- [ ] Implement dual Keyboard (`ArrowLeft`, `ArrowRight`, `ArrowUp`, `Backspace`) and Pointer (`onPointerDown` / `onPointerUp`) handlers
-- [ ] Implement LIFO Undo Stack (`history` state + `undoLastSwipe`)
-- [ ] Compute Asymmetric Score strictly as derived state (`history.reduce(...)`, zero `useEffect`)
+- [x] Implement dual Keyboard (`ArrowLeft`, `ArrowRight`, `ArrowUp`, `Backspace`) and Pointer (`onPointerDown` / `onPointerUp`) handlers
+- [x] Implement LIFO Undo Stack (`history` state + `undoLastSwipe`)
+- [x] Compute Asymmetric Score strictly as derived state (`history.reduce(...)`, zero `useEffect`)
 
 ### Sprint 4: Accessibility, Verification & Audit
 - [ ] Ensure WCAG 2.2 AA compliance (`aria-label` on icon buttons, `aria-busy`, `aria-live`, `role="alert"`)
