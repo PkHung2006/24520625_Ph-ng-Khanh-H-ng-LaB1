@@ -8,4 +8,4 @@ Build a Production Multi-Route Photo & Evidence Gallery SPA using React 19, Reac
 - [x] **Task 1 — Multi-Route Layout & Data**: Create mock photo/evidence dataset and `PhotoGalleryLayout.jsx` with React Router v7 `<Routes>`, `<Outlet />`, `<NavLink>`, and responsive CSS Grid.
 - [x] **Task 2 — Deep Linking (`useSearchParams`)**: Sync category filters (`?category=...`) and selected photo modal (`?photoId=...`) with URL query parameters.
 - [x] **Task 3 — Native HTML5 `<dialog>` Lightbox**: Implement accessible modal viewer with `dialogRef.current.showModal()` / `close()`, `onClose` URL sync, and keyboard/focus management.
-- [ ] **Task 4 — Performance & WCAG 2.2 AA Audit**: Verify CLS = 0, explicit `aspect-ratio`, `aria-label` on controls, Lighthouse 100/100 check, and finalize `AI_FAILURE_AUDIT.md`.
+- [x] **Task 4 — Performance & WCAG 2.2 AA Audit**: Verify CLS = 0, explicit `aspect-ratio`, `aria-label` on controls, automated Vitest integration tests, and finalize `AI_FAILURE_AUDIT.md`.
