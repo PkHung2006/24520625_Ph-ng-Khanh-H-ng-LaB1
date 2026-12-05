@@ -12,10 +12,10 @@ Build a full-stack interactive card-swipe deck SPA using React 19, React Router 
 - [x] Author `project-rules.md`, `TASK_DECOMPOSITION.md`, `AI_FAILURE_AUDIT.md`, and `.env.example`
 
 ### Sprint 1: Backend Express + Mongoose 8 REST API (`server/`)
-- [ ] Configure `server/server.js` with `process.env.MONGODB_URI` guard, CORS, and `express.json()`
-- [ ] Define Mongoose 8 schemas/models for `Profile` and `Swipe`
-- [ ] Create seed script (`server/seed/seedProfiles.js`) with sample profiles for *"Hẹn Hò Nhưng Không Yêu"*
-- [ ] Implement `GET /api/profiles` (using `.lean()`), `POST /api/swipe` (with payload validation & `try/catch`), and undo/history endpoints
+- [x] Configure `server/server.js` with `process.env.MONGODB_URI` guard, CORS, and `express.json()`
+- [x] Define Mongoose 8 schemas/models for `Profile` and `Swipe`
+- [x] Create seed script (`server/seed/seedProfiles.js`) with sample profiles for *"Hẹn Hò Nhưng Không Yêu"*
+- [x] Implement `GET /api/profiles` (using `.lean()`), `POST /api/swipe` (with payload validation & `try/catch`), and undo/history endpoints
 
 ### Sprint 2: Frontend Routing & AbortController API Hook (`client/`)
 - [ ] Configure React Router v7 layout (`<Routes>`, `<Outlet />`, `<NavLink>`)
