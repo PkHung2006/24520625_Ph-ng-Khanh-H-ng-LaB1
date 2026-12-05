@@ -30,7 +30,7 @@
 - [x] Integrate SLA countdown banner into the Appeal Portal
 
 ## Sprint 5: Verification, Accessibility & Post-Mortem Audit
-- [ ] Verify `AbortController` request cancellation under Chrome DevTools Slow 3G
-- [ ] Verify zero-drift countdown across background tab switches
-- [ ] Verify WCAG 2.2 AA compliance and zero console warnings
-- [ ] Complete `AI_FAILURE_AUDIT.md` with documented AI issues and engineering fixes
+- [x] Verify `AbortController` request cancellation under Chrome DevTools Slow 3G
+- [x] Verify zero-drift countdown across background tab switches
+- [x] Verify WCAG 2.2 AA compliance and zero console warnings
+- [x] Complete `AI_FAILURE_AUDIT.md` with documented AI issues and engineering fixes
