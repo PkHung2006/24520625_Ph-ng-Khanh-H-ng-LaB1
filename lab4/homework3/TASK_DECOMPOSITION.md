@@ -18,8 +18,8 @@ Build a full-stack interactive card-swipe deck SPA using React 19, React Router 
 - [x] Implement `GET /api/profiles` (using `.lean()`), `POST /api/swipe` (with payload validation & `try/catch`), and undo/history endpoints
 
 ### Sprint 2: Frontend Routing & AbortController API Hook (`client/`)
-- [ ] Configure React Router v7 layout (`<Routes>`, `<Outlet />`, `<NavLink>`)
-- [ ] Implement custom hook (`useSwipeDeckApi.js`) with `AbortController` and `signal.aborted` guards
+- [x] Configure React Router v7 layout (`<Routes>`, `<Outlet />`, `<NavLink>`)
+- [x] Implement custom hook (`useSwipeDeckApi.js`) with `AbortController` and `signal.aborted` guards
 
 ### Sprint 3: `SwipeDeck.jsx` — Gestures, LIFO Undo Stack & Derived Score
 - [ ] Implement dual Keyboard (`ArrowLeft`, `ArrowRight`, `ArrowUp`, `Backspace`) and Pointer (`onPointerDown` / `onPointerUp`) handlers
