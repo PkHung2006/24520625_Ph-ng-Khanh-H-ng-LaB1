@@ -107,7 +107,7 @@ export default function GalleryPage() {
       )}
 
       <div className="gallery-grid">
-        {filteredPhotos.map((photo) => (
+        {filteredPhotos.map((photo, index) => (
           <article key={photo.id} className="photo-card">
             <button
               type="button"
@@ -121,7 +121,9 @@ export default function GalleryPage() {
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  loading="lazy"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                  decoding="async"
                   className="photo-img"
                 />
                 <figcaption className="photo-caption">
