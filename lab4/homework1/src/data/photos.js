@@ -1,4 +1,16 @@
+function escapeXml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
 function createEvidenceSvg({ bg, accent, badge, label, gridText }) {
+  const safeBadge = escapeXml(badge);
+  const safeLabel = escapeXml(label);
+  const safeGridText = escapeXml(gridText);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
     <defs>
       <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -9,9 +21,9 @@ function createEvidenceSvg({ bg, accent, badge, label, gridText }) {
     <rect width="800" height="500" fill="url(#grid)"/>
     <rect x="44" y="44" width="712" height="412" rx="16" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="2"/>
     <rect x="72" y="72" width="190" height="36" rx="8" fill="${accent}"/>
-    <text x="167" y="96" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0b1020" text-anchor="middle">${badge}</text>
-    <text x="72" y="255" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#f8fafc">${label}</text>
-    <text x="72" y="302" font-family="ui-monospace, monospace" font-size="18" fill="#cbd5e1">${gridText}</text>
+    <text x="167" y="96" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0b1020" text-anchor="middle">${safeBadge}</text>
+    <text x="72" y="255" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#f8fafc">${safeLabel}</text>
+    <text x="72" y="302" font-family="ui-monospace, monospace" font-size="18" fill="#cbd5e1">${safeGridText}</text>
     <circle cx="670" cy="250" r="68" fill="none" stroke="${accent}" stroke-width="3" stroke-dasharray="10 8"/>
     <circle cx="670" cy="250" r="24" fill="${accent}" fill-opacity="0.35"/>
   </svg>`;
