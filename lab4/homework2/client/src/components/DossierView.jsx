@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router';
 import { useDossier } from '../hooks/useDossier.js';
 import { computeMatrix } from '../utils/computeMatrix.js';
 import DossierSkeleton from './DossierSkeleton.jsx';
+import SimpleForm from './SimpleForm.jsx';
 
 export default function DossierView() {
   const { playerID } = useParams();
@@ -119,6 +120,12 @@ export default function DossierView() {
           </div>
         </section>
       )}
+
+      <SimpleForm
+        key={dossier.playerID}
+        playerID={dossier.playerID}
+        playerName={dossier.playerName}
+      />
     </article>
   );
 }

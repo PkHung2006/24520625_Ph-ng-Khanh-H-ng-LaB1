@@ -19,10 +19,10 @@
 - [x] Compute Disproportionality Derived Matrix via `useMemo()` and render details with `<dl>/<dt>/<dd>`
 
 ## Sprint 3: Context-Driven Appeal Form Engine
-- [ ] Create `FormContext.js` (`createContext`, `useFormContext`)
-- [ ] Build `SimpleForm.jsx` with synchronous derived validation (zero `useEffect` loops)
-- [ ] Build accessible `InputField.jsx` (`useId`, `aria-invalid`, `aria-describedby`, `role="alert"`)
-- [ ] Build `ShowData.jsx` semantic `<dl>` inspector for submitted appeal data
+- [x] Create `FormContext.js` (`createContext`, `useFormContext`)
+- [x] Build `SimpleForm.jsx` with synchronous derived validation (zero `useEffect` loops)
+- [x] Build accessible `InputField.jsx` (`useId`, `aria-invalid`, `aria-describedby`, `role="alert"`)
+- [x] Build `ShowData.jsx` semantic `<dl>` inspector for submitted appeal data
 
 ## Sprint 4: Zero-Drift SLA Countdown Hook
 - [ ] Implement `useAppealSlaTimer.js` using system clock delta (`deadline - Date.now()`)
