@@ -123,10 +123,9 @@ export default function SituationshipAnalyzer() {
   return (
     <main className="analyzer-shell">
       <header className="analyzer-header">
-        <span className="badge">V-POP FSM // LAB 4 HOMEWORK 4</span>
         <h1>&apos;Hẹn Hò Nhưng Không Yêu&apos; State Machine</h1>
         <p className="subtitle">
-          <code>&lt;SituationshipAnalyzer /&gt;</code> — Chống Boolean Soup, Asymmetric Effort Derived State &amp; AbortController.
+          Chống Boolean Soup, Asymmetric Effort Derived State &amp; AbortController.
         </p>
       </header>
 
