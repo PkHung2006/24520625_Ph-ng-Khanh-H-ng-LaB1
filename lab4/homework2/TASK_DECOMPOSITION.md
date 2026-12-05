@@ -13,10 +13,10 @@
 - [x] Implement `GET /api/appeals` and `POST /api/appeals` with payload validation & `crypto.randomUUID()`
 
 ## Sprint 2: Multi-Route Dossier Navigation & Disproportionality Matrix
-- [ ] Build `FairPlayAppealPortal.jsx` layout with React Router v7 `<NavLink>` & `<Outlet />`
-- [ ] Implement `/dossier/:playerID` (`himass`, `tanvuu`) and 404 boundary in `DossierView.jsx`
-- [ ] Implement custom hook with `AbortController` for fetching dossier data
-- [ ] Compute Disproportionality Derived Matrix via `useMemo()` and render details with `<dl>/<dt>/<dd>`
+- [x] Build `FairPlayAppealPortal.jsx` layout with React Router v7 `<NavLink>` & `<Outlet />`
+- [x] Implement `/dossier/:playerID` (`himass`, `tanvuu`) and 404 boundary in `DossierView.jsx`
+- [x] Implement custom hook with `AbortController` for fetching dossier data
+- [x] Compute Disproportionality Derived Matrix via `useMemo()` and render details with `<dl>/<dt>/<dd>`
 
 ## Sprint 3: Context-Driven Appeal Form Engine
 - [ ] Create `FormContext.js` (`createContext`, `useFormContext`)
