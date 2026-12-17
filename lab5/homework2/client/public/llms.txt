@@ -1,0 +1,24 @@
+# Project: UIT-S3T Evidence Telemetry System
+# Purpose: High-frequency handcam review & archive
+
+AGENT CONTRACT: Root-level directory providing human-readable and agent-parsable system metadata for autonomous discovery.
+
+# Verified Endpoints:
+GET /api/v2/reels
+Fetch paginated reels collection with verified telemetry
+
+GET /api/v2/reels/:id/telemetry
+Sub-second recoil tracking data (angle, desync, frame delta)
+
+# Registered WebMCP Tools (navigator.modelContext):
+- queryEvidenceTelemetry [readOnlyHint: true]
+  Returns fps stability, vertical weapon recoil & desync telemetry metrics.
+- compareBanTimeline [readOnlyHint: true]
+  Compares official server ban log timestamps against 60fps handcam POV proof.
+- draftCommunityAppeal [readOnlyHint: false]
+  Stages a community appeal payload. Requires explicit human confirmation.
+
+# Safety Policies:
+- Mutation Restriction: All mutation tools require explicit client user consent (requestUserInteraction) prior to staging.
+- Read Autonomous: Read-only tools execute autonomously within rate limits (100 req/min).
+- Input Sanitization: Untrusted chat streams and agent arguments are sanitized against prompt injection prior to execution.

@@ -1,0 +1,8 @@
+# UIT-S3T Evidence Telemetry System — Crawler & AI Governance Policy
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /api/v2/reels
+Disallow: /api/v2/reels/*/appeals
+Disallow: /admin/
+Disallow: /.env
