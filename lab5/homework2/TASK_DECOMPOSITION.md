@@ -1,0 +1,36 @@
+# Task Decomposition — Homework 2: Full-Stack Esports Fair-Play Appeal Tribunal
+
+## Sprint 0: Project Setup & Governance
+- [x] Initialize Git repository and `.gitignore`
+- [x] Scaffold `client/` (Vite + React 19 + React Router v7)
+- [x] Scaffold `server/` (Express + Mongoose 8 + CORS + dotenv)
+- [x] Author `project-rules.md`, `TASK_DECOMPOSITION.md`, `AI_FAILURE_AUDIT.md`, and `.env.example`
+
+## Sprint 1: Backend Express + Mongoose 8 REST API
+- [x] Configure `server/server.js` with `process.env.MONGODB_URI` guard, CORS, and JSON middleware
+- [x] Define Mongoose 8 schemas/models for `Dossier` and `Appeal` (with seed data for `himass` & `tanvuu`)
+- [x] Implement `GET /api/dossiers`, `GET /api/dossiers/:playerID` (with 404 handling)
+- [x] Implement `GET /api/appeals` and `POST /api/appeals` with payload validation & `crypto.randomUUID()`
+
+## Sprint 2: Multi-Route Dossier Navigation & Disproportionality Matrix
+- [x] Build `FairPlayAppealPortal.jsx` layout with React Router v7 `<NavLink>` & `<Outlet />`
+- [x] Implement `/dossier/:playerID` (`himass`, `tanvuu`) and 404 boundary in `DossierView.jsx`
+- [x] Implement custom hook with `AbortController` for fetching dossier data
+- [x] Compute Disproportionality Derived Matrix via `useMemo()` and render details with `<dl>/<dt>/<dd>`
+
+## Sprint 3: Context-Driven Appeal Form Engine
+- [x] Create `FormContext.js` (`createContext`, `useFormContext`)
+- [x] Build `SimpleForm.jsx` with synchronous derived validation (zero `useEffect` loops)
+- [x] Build accessible `InputField.jsx` (`useId`, `aria-invalid`, `aria-describedby`, `role="alert"`)
+- [x] Build `ShowData.jsx` semantic `<dl>` inspector for submitted appeal data
+
+## Sprint 4: Zero-Drift SLA Countdown Hook
+- [x] Implement `useAppealSlaTimer.js` using system clock delta (`deadline - Date.now()`)
+- [x] Attach `visibilitychange` listener to prevent tab-throttling drift
+- [x] Integrate SLA countdown banner into the Appeal Portal
+
+## Sprint 5: Verification, Accessibility & Post-Mortem Audit
+- [x] Verify `AbortController` request cancellation under Chrome DevTools Slow 3G
+- [x] Verify zero-drift countdown across background tab switches
+- [x] Verify WCAG 2.2 AA compliance and zero console warnings
+- [x] Complete `AI_FAILURE_AUDIT.md` with documented AI issues and engineering fixes
