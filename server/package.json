@@ -1,0 +1,20 @@
+{
+  "name": "lab5-hw3-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test": "node --test tests/homework3.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "firebase-admin": "^14.7.0",
+    "mongoose": "^8.24.15",
+    "pusher": "^5.3.4"
+  }
+}
