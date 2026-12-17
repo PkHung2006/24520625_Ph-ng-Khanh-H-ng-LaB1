@@ -38,8 +38,14 @@ export function startMessageChangeStream() {
     });
 
     messageStream.on('error', (err) => {
-      console.error('[ChangeStream] Stream error, scheduling reconnect:', err.message);
       cleanupStream();
+      if (err.code === 40573 || /replica sets/i.test(err.message)) {
+        console.warn(
+          '[ChangeStream] MongoDB is running in standalone mode (no Replica Set). Real-time Change Streams are disabled until you connect a Replica Set / Atlas URI.'
+        );
+        return;
+      }
+      console.error('[ChangeStream] Stream error, scheduling reconnect:', err.message);
       scheduleReconnect();
     });
 

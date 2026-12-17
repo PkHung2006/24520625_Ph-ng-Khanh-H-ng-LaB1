@@ -27,6 +27,11 @@ export function ChatWorkspace() {
 
   // Sync Firebase v10+ Auth state
   useEffect(() => {
+    if (!auth) {
+      dispatch({ type: 'SET_USER', payload: null });
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       if (firebaseUser) {
         dispatch({

@@ -1,8 +1,9 @@
-import admin from 'firebase-admin';
+import { initializeApp, cert, getApps } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
 
 export function initFirebaseAdmin() {
-  if (admin.apps.length > 0) {
-    return admin;
+  if (getApps().length > 0) {
+    return getAuth();
   }
 
   const projectId = process.env.FIREBASE_PROJECT_ID;
@@ -13,18 +14,20 @@ export function initFirebaseAdmin() {
     console.warn(
       '[Firebase Admin] Missing FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, or FIREBASE_PRIVATE_KEY in server/.env'
     );
-    return admin;
+    return null;
   }
 
-  admin.initializeApp({
-    credential: admin.credential.cert({
+  initializeApp({
+    credential: cert({
       projectId,
       clientEmail,
       privateKey,
     }),
   });
 
-  return admin;
+  return getAuth();
 }
 
-export default admin;
+export function getFirebaseAuth() {
+  return initFirebaseAdmin();
+}
