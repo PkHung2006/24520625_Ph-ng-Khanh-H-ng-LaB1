@@ -159,9 +159,10 @@ export async function auditWcagButtons(
   const files = await collectFiles(resolvedDir, JSX_EXTENSIONS);
   const violations: WcagViolation[] = [];
 
-  const clickableDivRegex = /<div\b[^>]*\bonClick\s*=/;
-  const emptyButtonRegex = /<button\b([^>]*)>\s*<\/button>/;
-  const selfClosingButtonRegex = /<button\b([^>]*)\/>/;
+  const jsxAttrs = `(?:[^>"'{]|"[^"]*"|'[^']*'|\\{[^}]*\\})*`;
+  const clickableDivRegex = new RegExp(`<div\\b${jsxAttrs}\\bonClick\\s*=`);
+  const emptyButtonRegex = new RegExp(`<button\\b(${jsxAttrs})>\\s*<\\/button>`);
+  const selfClosingButtonRegex = new RegExp(`<button\\b(${jsxAttrs})\\/>`);
   const hasAriaLabelRegex = /\b(?:aria-label|aria-labelledby)\s*=/;
 
   for (const filePath of files) {

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mcp-audit-server": {
+      "command": "npx",
+      "args": ["tsx", "src/index.ts"],
+      "transport": "stdio"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--headless"],
+      "transport": "stdio"
+    }
+  }
+}
