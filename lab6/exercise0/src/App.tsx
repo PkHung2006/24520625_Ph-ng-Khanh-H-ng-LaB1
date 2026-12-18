@@ -1,122 +1,83 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import './App.css';
+import { AuthModal } from './components/AuthModal';
+import { useAuth } from './hooks/useAuth';
 
-function App() {
-  const [count, setCount] = useState(0)
+type AuthMode = 'login' | 'register';
+
+export function App() {
+  const { user, loading, isFirebaseConfigured, signIn, signUp, logOut } =
+    useAuth();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<AuthMode>('login');
+
+  const openModal = (mode: AuthMode) => {
+    setAuthMode(mode);
+    setModalOpen(true);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app-shell">
+      <header className="app-header">
+        <h1>Lab 6 — Exercise 0</h1>
+        <nav aria-label="Authentication actions" className="app-header__actions">
+          {loading ? (
+            <span>Checking session...</span>
+          ) : user ? (
+            <>
+              <span>
+                Signed in as <strong>{user.displayName ?? user.email}</strong>
+              </span>
+              <button type="button" onClick={() => void logOut()}>
+                Log Out
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" onClick={() => openModal('login')}>
+                Sign In
+              </button>
+              <button type="button" onClick={() => openModal('register')}>
+                Register
+              </button>
+            </>
+          )}
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
+      <main className="app-main">
+        <section className="status-card" aria-label="Exercise 0.1 status">
+          <h2>Exercise 0.1: React 19 createRoot, TS Strict &amp; Auth Hygiene</h2>
           <ul>
+            <li>React 19 <code>createRoot</code> hydration active</li>
             <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
+              Firebase v10+ Modular SDK via <code>VITE_*</code> env variables (
+              {isFirebaseConfigured
+                ? 'configured'
+                : 'waiting for real keys in .env'}
+              )
             </li>
             <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
+              Single-subscription <code>onAuthStateChanged</code> (no keystroke
+              auth storms)
+            </li>
+            <li>
+              Native <code>&lt;dialog&gt;</code> modal with <code>useId()</code>{' '}
+              labels, <code>onSubmit</code>, and Zod validation
             </li>
           </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <AuthModal
+        open={modalOpen}
+        mode={authMode}
+        onClose={() => setModalOpen(false)}
+        onLogin={signIn}
+        onRegister={signUp}
+      />
+    </div>
+  );
 }
 
-export default App
+export default App;
